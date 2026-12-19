@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261220" />
 </head>
 <body>
 
@@ -58,9 +58,9 @@
     <div class="nav__inner">
       <span class="nav__logo">Андрей <span class="accent">Семенюк</span></span>
       <ul class="nav__links">
-        <li><a href="#about">Скиллы</a></li>
         <li><a href="#projects">Проекты</a></li>
         <li><a href="#services">Услуги</a></li>
+        <li><a href="#about">Скиллы</a></li>
         <li><a href="#contacts">Контакты</a></li>
       </ul>
       <a href="https://t.me/andrewsemenuk" target="_blank" class="btn btn--sm btn--primary btn--nav-tg">
@@ -77,7 +77,7 @@
 
         <!-- LEFT: title + text + CTA -->
         <div class="hero__left">
-          <p class="hero__tag">// Head of Sales, Developer</p>
+          <p class="hero__tag">// Директор отделов продаж, разработчик</p>
           <p class="hero__typewriter"><span id="typewriter"></span><span class="tag__cursor">|</span></p>
           <h1 class="hero__title">Андрей<br /><span class="accent">Семенюк</span></h1>
           <p class="hero__sub">Строю отделы продаж своим клиентам, делаю работу отдела прозрачной для собственника. Разрабатываю автоматизации для усиления отделов с помощью ИИ.</p>
@@ -146,38 +146,10 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section" id="about">
-    <div class="container">
-      <p class="section__tag">// 01 Мои скиллы</p>
-      <h2 class="section__title">Мои<br /><span class="accent">скиллы</span></h2>
-      <div class="about__grid">
-        <div class="terminal">
-          <div class="terminal__bar">
-            <span class="dot dot--red"></span>
-            <span class="dot dot--yellow"></span>
-            <span class="dot dot--green"></span>
-            <span class="terminal__title">$ hard-skills.yml</span>
-          </div>
-          <div class="terminal__body">
-            <p><span class="kw">languages</span>: <span class="str">Python · Node.js · TypeScript</span></p>
-            <p><span class="kw">frontend</span>: <span class="str">React · Next.js · Vue · HTML/CSS · Tailwind</span></p>
-            <p><span class="kw">ai</span>: <span class="str">Claude · GPT · OpenAI API · Fine-tuning · Embeddings</span></p>
-            <p><span class="kw">databases</span>: <span class="str">PostgreSQL · Firebase · Supabase · Redis · Qdrant · RAG</span></p>
-            <p><span class="kw">automation</span>: <span class="str">n8n · Make · Telegram API</span></p>
-            <p><span class="kw">infra</span>: <span class="str">Docker · VPS · Nginx · CI/CD · Linux · Git · Puppeteer</span></p>
-            <p><span class="kw">integrations</span>: <span class="str">Битрикс24 · AmoCRM · Платёжные системы · GetCourse · WebSocket</span></p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- PROJECTS -->
   <section class="section section--alt" id="projects">
     <div class="container">
-      <p class="section__tag">// 02 Мои проекты</p>
+      <p class="section__tag">// 01 Мои проекты</p>
       <h2 class="section__title">Что я<br /><span class="accent">построил</span></h2>
       <div class="projects">
 
@@ -206,6 +178,7 @@
               <h3 class="project-card__title">Get-Poster</h3>
               <p class="project-card__sub">Автоматизированный сервис продвижения</p>
             </div>
+            <span class="project-card__badge">Приватный проект</span>
           </div>
           <p class="project-card__desc">Сервис полного цикла автопродвижения: сам ищет клиентов → сам собирает контакты → сам генерирует персонализированные КП → сам отправляет → сам отчитывается. Ноль ручного труда на поиск и первый контакт.</p>
           <div class="project-card__tags">
@@ -274,8 +247,41 @@
     </div>
   </section>
 
+  <!-- RESULTS -->
+  <section class="section" id="results">
+    <div class="container">
+      <p class="section__tag">// 02 Результаты клиентов</p>
+      <h2 class="section__title">Что получают<br /><span class="accent">клиенты</span></h2>
+      <div class="results">
+
+        <figure class="result">
+          <p class="result__num">100 000 → 30 000 ₽</p>
+          <p class="result__label">в месяц на контроль качества</p>
+          <blockquote class="result__quote">«После внедрения GetCount расходы упали до 30 000 ₽, а анализом стали охватываться все 100% звонков отдела. Когда менеджеры начали получать объективный разбор по каждому разговору — конверсия в оплату выросла на 25% по всему трафику».</blockquote>
+          <figcaption class="result__author">Андрей, РОП · Академия нейросетей</figcaption>
+        </figure>
+
+        <figure class="result">
+          <p class="result__num">+30 %</p>
+          <p class="result__label">эффективность за первый месяц</p>
+          <blockquote class="result__quote">«Менеджеры начали активно использовать ИИ-ассистентов — они помогают составлять письма, вытягивать игнорщиков. Аналитика подсвечивает просадки сама, не нужно копаться в таблицах. Эффективность команды выросла на 30% за первый месяц».</blockquote>
+          <figcaption class="result__author">Анна, РОП · DocGastroLife</figcaption>
+        </figure>
+
+        <figure class="result">
+          <p class="result__num">2 часа в день</p>
+          <p class="result__label">уходило на распределение лидов</p>
+          <blockquote class="result__quote">«До GetCount тратил минимум 2 часа в день на распределение лидов + держал в штате отдельного ассистента. После внедрения автораспределение работает само, потребность в ассистенте отпала полностью. Главный итог: больше времени на команду и минимум рутины».</blockquote>
+          <figcaption class="result__author">Андрей, РОП · Plaan</figcaption>
+        </figure>
+
+      </div>
+      <p class="results__more">Отзывы клиентов GetCount · <a href="https://getcount.ru" target="_blank">все кейсы на getcount.ru →</a></p>
+    </div>
+  </section>
+
   <!-- CHANNEL CASES -->
-  <section class="section" id="channel-cases">
+  <section class="section section--alt" id="channel-cases">
     <div class="container">
       <p class="section__tag">// 03 Кейсы канала</p>
       <h2 class="section__title">Кейсы<br /><span class="accent">моего канала</span></h2>
@@ -322,7 +328,7 @@
   </section>
 
   <!-- SERVICES -->
-  <section class="section section--alt" id="services">
+  <section class="section" id="services">
     <div class="container">
       <p class="section__tag">// 04 Услуги</p>
       <h2 class="section__title">Что я<br /><span class="accent">предлагаю</span></h2>
@@ -387,11 +393,10 @@
     </div>
   </section>
 
-
   <!-- PROCESS -->
   <section class="section section--alt" id="process">
     <div class="container">
-      <p class="section__tag">// 04 Процесс</p>
+      <p class="section__tag">// 05 Процесс</p>
       <h2 class="section__title">Как мы будем<br /><span class="accent">работать</span></h2>
       <div class="steps">
         <div class="step">
@@ -421,10 +426,38 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <p class="section__tag">// 06 Мои скиллы</p>
+      <h2 class="section__title">Мои<br /><span class="accent">скиллы</span></h2>
+      <div class="about__grid">
+        <div class="terminal">
+          <div class="terminal__bar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="terminal__title">$ hard-skills.yml</span>
+          </div>
+          <div class="terminal__body">
+            <p><span class="kw">languages</span>: <span class="str">Python · Node.js · TypeScript</span></p>
+            <p><span class="kw">frontend</span>: <span class="str">React · Next.js · Vue · HTML/CSS · Tailwind</span></p>
+            <p><span class="kw">ai</span>: <span class="str">Claude · GPT · OpenAI API · Fine-tuning · Embeddings</span></p>
+            <p><span class="kw">databases</span>: <span class="str">PostgreSQL · Firebase · Supabase · Redis · Qdrant · RAG</span></p>
+            <p><span class="kw">automation</span>: <span class="str">n8n · Make · Telegram API</span></p>
+            <p><span class="kw">infra</span>: <span class="str">Docker · VPS · Nginx · CI/CD · Linux · Git · Puppeteer</span></p>
+            <p><span class="kw">integrations</span>: <span class="str">Битрикс24 · AmoCRM · Платёжные системы · GetCourse · WebSocket</span></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- CONTACTS -->
   <section class="section section--alt" id="contacts">
     <div class="container">
-      <p class="section__tag">// 05 Контакты</p>
+      <p class="section__tag">// 07 Контакты</p>
       <h2 class="section__title">Обсудим<br /><span class="accent">ваш проект</span></h2>
 
       <div class="contacts__grid">

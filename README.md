@@ -20,11 +20,13 @@
 ## Структура страницы
 
 - **Hero** — двухколонный layout: слева имя + текст + статистика, справа аватар + system status terminal
-- **// 01 Мой стек** — `$ cat skills.yml`
-- **// 02 Мои проекты** — GetCount, Get-Poster, Whisper Pro, AI Global News
+- **// 01 Мои проекты** — GetCount, Get-Poster (приватный), Whisper Pro, Who Ate?, VOYAGER OPS
+- **// 02 Результаты клиентов** — три отзыва клиентов GetCount с цифрами (тексты взяты с getcount.ru)
 - **// 03 Кейсы канала** — кейсы из Telegram-канала @salesdictator
 - **// 04 Услуги** — 8 направлений с SVG-иконками
-- **// 05 Контакты** — terminal-блок + карточки (TG, WA, YouTube, Email) + hacker-кнопка
+- **// 05 Процесс** — 4 шага работы
+- **// 06 Мои скиллы** — `$ hard-skills.yml`
+- **// 07 Контакты** — terminal-блок + карточки (TG, MAX, WA, YouTube, Email) + hacker-кнопка
 
 ## Локальный запуск
 
@@ -35,31 +37,23 @@ python -m http.server 8765
 
 ## Деплой
 
-**Сервер:** `95.128.157.222` (Ubuntu 24.04)  
-**Домен:** `salesdictator.ru` (регистратор: Beget)  
-**Папка:** `/srv/salesdictator/`  
-**Docker-compose:** `/root/n8n-compose/docker-compose.yml`
+**Сервер:** `185.255.179.64` (Ubuntu 24.04), вход по SSH-ключу  
+**Домен:** `salesdictator.ru`  
+**Папка сайта:** `/var/www/salesdictator/` (владелец `www-data`, не git-репозиторий)  
+**Веб-сервер:** nginx, конфиг `/etc/nginx/sites-enabled/salesdictator-landing`, SSL — Let's Encrypt
 
-Инфраструктура: Docker + Traefik (reverse proxy) + Let's Encrypt SSL  
-n8n живёт на `n8n.salesdictator.ru` — не трогать.
+На том же сервере работают другие сайты и n8n (`n8n.salesdictator.ru`) — не трогать.
 
 ### Обновить файлы на сервере
 
-```bash
-scp index.html style.css fluid.js root@95.128.157.222:/srv/salesdictator/
-```
-
-### Перезапустить контейнер сайта
+На сервер кладём только то, что нужно сайту: `index.html`, `style.css`, `fluid.js`, `favicon.svg`, видео.
+`README.md` и `.gitignore` туда не копировать — папка открыта наружу.
 
 ```bash
-ssh root@95.128.157.222 "cd /root/n8n-compose && docker compose restart salesdictator"
+scp index.html style.css root@185.255.179.64:/var/www/salesdictator/
+ssh root@185.255.179.64 "chown www-data:www-data /var/www/salesdictator/* && chmod 644 /var/www/salesdictator/*"
 ```
 
-### DNS (Beget — cp.beget.com)
+Перезапуск не нужен: nginx отдаёт файлы как есть. При правке `style.css` поднять метку `?v=` в ссылке на стили в `index.html`, иначе у вернувшихся посетителей останется старый кэш.
 
-| Тип | Хост | Значение |
-|-----|------|----------|
-| A | `@` | `95.128.157.222` |
-| A | `www` | `95.128.157.222` |
-
-Запись `n8n` уже есть — не трогать.
+Копии прежних версий лежат на сервере в `/root/backups/salesdictator/`.
