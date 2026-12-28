@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261228b" />
+  <link rel="stylesheet" href="style.css?v=20261228c" />
 </head>
 <body>
 
@@ -247,12 +247,10 @@
         </div>
 
         <div class="project-card">
-          <div class="project-card__media project-card__media--scheme">
-            <p class="scheme__title">$ что приходит в сводке</p>
-            <div class="scheme__chips">
-              <span>Новости</span><span>Погода</span><span>Курсы валют</span><span>Крипта</span><span>Гороскоп</span><span>Сериалы</span><span>Напоминания</span>
-            </div>
-          </div>
+          <button type="button" class="project-card__media project-card__media--video" data-video="video/vkurse.mp4" aria-label="Смотреть видео: как работает бот «В курсе»">
+            <img src="img/vkurse.jpg" alt="Бот «В курсе» в Telegram: утренняя сводка новостей по рубрикам" width="720" height="1280" loading="lazy" />
+            <span class="play"><span class="play__icon" aria-hidden="true"></span><span class="play__label">Смотреть, как работает · 53 с</span></span>
+          </button>
           <div class="project-card__body">
             <div class="project-card__header">
               <div>
@@ -616,6 +614,31 @@
       <p>© 2026 Андрей Семенюк. Все права защищены.</p>
     </div>
   </footer>
+
+  <!-- Video modal: демо-ролики проектов, грузятся только по клику -->
+  <dialog class="video-modal" id="video-modal">
+    <button type="button" class="video-modal__close" aria-label="Закрыть видео">×</button>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+  <script>
+    (function () {
+      var modal = document.getElementById('video-modal');
+      if (!modal || !modal.showModal) return;
+      var video = modal.querySelector('video');
+      function close() { if (modal.open) modal.close(); }
+      document.querySelectorAll('[data-video]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          video.src = btn.getAttribute('data-video');
+          modal.showModal();
+          var p = video.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+      });
+      modal.querySelector('.video-modal__close').addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      modal.addEventListener('close', function () { video.pause(); video.removeAttribute('src'); video.load(); });
+    })();
+  </script>
 
   <!-- Stat counters -->
   <script>
