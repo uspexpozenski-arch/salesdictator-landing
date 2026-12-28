@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 SITE = "https://salesdictator.ru"
-CSS_VERSION = "20261228g"  # поднимать при правке style.css (и в index.html тоже)
+CSS_VERSION = "20261228h"  # поднимать при правке style.css (и в index.html тоже)
 TG = "https://t.me/andrewsemenuk"
 MONTHS = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
 

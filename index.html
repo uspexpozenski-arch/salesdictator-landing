@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261228g" />
+  <link rel="stylesheet" href="style.css?v=20261228h" />
 </head>
 <body>
 
@@ -159,11 +159,19 @@
     <div class="container">
       <p class="section__tag">// 01 Мои проекты</p>
       <h2 class="section__title">Что я<br /><span class="accent">построил</span></h2>
+      <div class="filters" id="project-filters" hidden>
+        <button type="button" class="filter is-active" data-filter="all">Все <span>8</span></button>
+        <button type="button" class="filter" data-filter="sales">Продажи <span>3</span></button>
+        <button type="button" class="filter" data-filter="marketing">Маркетинг <span>1</span></button>
+        <button type="button" class="filter" data-filter="ai">ИИ-сервисы <span>2</span></button>
+        <button type="button" class="filter" data-filter="games">Игры <span>2</span></button>
+      </div>
       <div class="projects">
 
-        <div class="project-card">
+        <div class="project-card" data-cat="sales">
           <a href="https://getcount.ru" target="_blank" class="project-card__media"><img src="img/getcount.jpg" alt="Главная страница GetCount: день руководителя отдела продаж" width="1120" height="700" loading="lazy" /></a>
           <div class="project-card__body">
+            <p class="project-card__cat">// Продажи</p>
             <div class="project-card__header">
               <div>
                 <h3 class="project-card__title">GetCount</h3>
@@ -183,9 +191,60 @@
           </div>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-cat="sales">
+          <button type="button" class="project-card__media project-card__media--video project-card__media--wide" data-video="video/plaan-diagnostika.mp4" aria-label="Смотреть видео: как работает ИИ-диагностика Plaan Academy">
+            <img src="img/plaan-diagnostika.jpg" alt="ИИ-диагностика Plaan Academy: карта навыков, персональный разбор и рекомендованная программа" width="1280" height="720" loading="lazy" />
+            <span class="play"><span class="play__icon" aria-hidden="true"></span><span class="play__label">Смотреть, как работает · 51 с</span></span>
+          </button>
+          <div class="project-card__body">
+            <p class="project-card__cat">// Продажи</p>
+            <div class="project-card__header">
+              <div>
+                <h3 class="project-card__title">ИИ-диагностика Plaan Academy</h3>
+                <p class="project-card__sub">Квиз для онлайн-школы · Подбор курса и тарифа</p>
+              </div>
+              <a href="https://diagnistica.plaan.ai/q/b4x97zxv" target="_blank" class="btn btn--primary btn--sm">Открыть проект →</a>
+            </div>
+            <p class="project-card__desc">ИИ-диагностика для Plaan Academy: квиз подбирает клиенту курс и тариф, объясняет выбор и отправляет заявку менеджеру в Telegram.</p>
+            <div class="project-card__tags">
+              <span class="tag">Квиз</span>
+              <span class="tag">Подбор тарифа</span>
+              <span class="tag">ИИ-разбор</span>
+              <span class="tag">Карта навыков</span>
+              <span class="tag">Заявки в Telegram</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="sales">
+          <button type="button" class="project-card__media project-card__media--video project-card__media--wide" data-video="video/karta-zdorovya.mp4" aria-label="Смотреть видео: как работает диагностическая карта здоровья">
+            <img src="img/karta-zdorovya.jpg" alt="Диагностическая карта здоровья: персональная карта зон здоровья на экране телефона" width="1080" height="675" loading="lazy" />
+            <span class="play"><span class="play__icon" aria-hidden="true"></span><span class="play__label">Смотреть, как работает · 65 с</span></span>
+          </button>
+          <div class="project-card__body">
+            <p class="project-card__cat">// Продажи</p>
+            <div class="project-card__header">
+              <div>
+                <h3 class="project-card__title">Диагностическая карта здоровья</h3>
+                <p class="project-card__sub">Онлайн-анкета для школы здоровья</p>
+              </div>
+              <a href="https://diagnostics.docgastrolife.ru/q" target="_blank" class="btn btn--primary btn--sm">Открыть проект →</a>
+            </div>
+            <p class="project-card__desc">Онлайн-анкета для школы здоровья: отвечаете на вопросы и сразу получаете карту зон здоровья, персональный ИИ-вывод и рекомендованный тариф курса.</p>
+            <div class="project-card__tags">
+              <span class="tag">Анкета</span>
+              <span class="tag">Карта зон здоровья</span>
+              <span class="tag">ИИ-вывод</span>
+              <span class="tag">Подбор тарифа</span>
+              <span class="tag">PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="ai">
           <a href="https://posyti.ru" target="_blank" class="project-card__media"><img src="img/posyti.jpg" alt="Главная страница сервиса «По сути»: поле для ссылки на видео" width="1120" height="700" loading="lazy" /></a>
           <div class="project-card__body">
+            <p class="project-card__cat">// ИИ-сервисы</p>
             <div class="project-card__header">
               <div>
                 <h3 class="project-card__title">По сути</h3>
@@ -206,54 +265,13 @@
           </div>
         </div>
 
-        <div class="project-card">
-          <a href="https://whoate.me" target="_blank" class="project-card__media"><img src="img/whoate.jpg" alt="Экран игры Who Ate?: выбор одежды для героя" width="1120" height="700" loading="lazy" /></a>
-          <div class="project-card__body">
-            <div class="project-card__header">
-              <div>
-                <h3 class="project-card__title">Who Ate?</h3>
-                <p class="project-card__sub">Браузерная игра · Модные дуэли</p>
-              </div>
-              <a href="https://whoate.me" target="_blank" class="btn btn--primary btn--sm">Открыть проект →</a>
-            </div>
-            <p class="project-card__desc">Бесплатная игра-одевалка прямо в браузере. Игрок собирает образ героя под тему дня и отправляет его на дуэль, а остальные голосуют, чей образ сильнее. Каждый день новая тема, задания и бонусы за заход.</p>
-            <div class="project-card__tags">
-              <span class="tag">Браузерная игра</span>
-              <span class="tag">Dress-up</span>
-              <span class="tag">Дуэли</span>
-              <span class="tag">Голосование</span>
-              <span class="tag">Тема дня</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <a href="https://getcalls.ru/voyager/" target="_blank" class="project-card__media"><img src="img/voyager.jpg" alt="Экран игры VOYAGER OPS: терминал управления Voyager 1" width="1200" height="630" loading="lazy" /></a>
-          <div class="project-card__body">
-            <div class="project-card__header">
-              <div>
-                <h3 class="project-card__title">VOYAGER OPS</h3>
-                <p class="project-card__sub">Ретро-игра · Центр управления полётом</p>
-              </div>
-              <a href="https://getcalls.ru/voyager/" target="_blank" class="btn btn--primary btn--sm">Открыть проект →</a>
-            </div>
-            <p class="project-card__desc">Ретро-терминал управления настоящими «Вояджерами»: от запуска в 1977 году до края Солнечной системы. Игрок отдаёт команды, ждёт ответ со скоростью света, бережёт топливо и мощность и разбирается с авариями. Внутри — настоящие снимки NASA.</p>
-            <div class="project-card__tags">
-              <span class="tag">Ретро-терминал</span>
-              <span class="tag">Космос</span>
-              <span class="tag">Снимки NASA</span>
-              <span class="tag">Стратегия</span>
-              <span class="tag">Браузерная игра</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card">
+        <div class="project-card" data-cat="ai">
           <button type="button" class="project-card__media project-card__media--video" data-video="video/vkurse.mp4" aria-label="Смотреть видео: как работает бот «В курсе»">
             <img src="img/vkurse.jpg" alt="Бот «В курсе» в Telegram: утренняя сводка новостей по рубрикам" width="720" height="1280" loading="lazy" />
             <span class="play"><span class="play__icon" aria-hidden="true"></span><span class="play__label">Смотреть, как работает · 53 с</span></span>
           </button>
           <div class="project-card__body">
+            <p class="project-card__cat">// ИИ-сервисы</p>
             <div class="project-card__header">
               <div>
                 <h3 class="project-card__title">В курсе</h3>
@@ -274,7 +292,51 @@
           </div>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-cat="games">
+          <a href="https://whoate.me" target="_blank" class="project-card__media"><img src="img/whoate.jpg" alt="Экран игры Who Ate?: выбор одежды для героя" width="1120" height="700" loading="lazy" /></a>
+          <div class="project-card__body">
+            <p class="project-card__cat">// Игры</p>
+            <div class="project-card__header">
+              <div>
+                <h3 class="project-card__title">Who Ate?</h3>
+                <p class="project-card__sub">Браузерная игра · Модные дуэли</p>
+              </div>
+              <a href="https://whoate.me" target="_blank" class="btn btn--primary btn--sm">Открыть проект →</a>
+            </div>
+            <p class="project-card__desc">Бесплатная игра-одевалка прямо в браузере. Игрок собирает образ героя под тему дня и отправляет его на дуэль, а остальные голосуют, чей образ сильнее. Каждый день новая тема, задания и бонусы за заход.</p>
+            <div class="project-card__tags">
+              <span class="tag">Браузерная игра</span>
+              <span class="tag">Dress-up</span>
+              <span class="tag">Дуэли</span>
+              <span class="tag">Голосование</span>
+              <span class="tag">Тема дня</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="games">
+          <a href="https://getcalls.ru/voyager/" target="_blank" class="project-card__media"><img src="img/voyager.jpg" alt="Экран игры VOYAGER OPS: терминал управления Voyager 1" width="1200" height="630" loading="lazy" /></a>
+          <div class="project-card__body">
+            <p class="project-card__cat">// Игры</p>
+            <div class="project-card__header">
+              <div>
+                <h3 class="project-card__title">VOYAGER OPS</h3>
+                <p class="project-card__sub">Ретро-игра · Центр управления полётом</p>
+              </div>
+              <a href="https://getcalls.ru/voyager/" target="_blank" class="btn btn--primary btn--sm">Открыть проект →</a>
+            </div>
+            <p class="project-card__desc">Ретро-терминал управления настоящими «Вояджерами»: от запуска в 1977 году до края Солнечной системы. Игрок отдаёт команды, ждёт ответ со скоростью света, бережёт топливо и мощность и разбирается с авариями. Внутри — настоящие снимки NASA.</p>
+            <div class="project-card__tags">
+              <span class="tag">Ретро-терминал</span>
+              <span class="tag">Космос</span>
+              <span class="tag">Снимки NASA</span>
+              <span class="tag">Стратегия</span>
+              <span class="tag">Браузерная игра</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-cat="marketing">
           <div class="project-card__media project-card__media--scheme">
             <p class="scheme__title">$ как работает</p>
             <div class="scheme__chips scheme__chips--flow">
@@ -282,6 +344,7 @@
             </div>
           </div>
           <div class="project-card__body">
+            <p class="project-card__cat">// Маркетинг</p>
             <div class="project-card__header">
               <div>
                 <h3 class="project-card__title">Get-Poster</h3>
@@ -717,6 +780,22 @@
   </footer>
 
   <!-- Video modal: демо-ролики проектов, грузятся только по клику -->
+  <script>
+    (function () {
+      var bar = document.getElementById('project-filters');
+      if (!bar) return;
+      var cards = document.querySelectorAll('.projects .project-card');
+      bar.hidden = false;
+      bar.addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter');
+        if (!btn) return;
+        var f = btn.getAttribute('data-filter');
+        bar.querySelectorAll('.filter').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        cards.forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-cat') !== f; });
+      });
+    })();
+  </script>
+
   <dialog class="video-modal" id="video-modal">
     <button type="button" class="video-modal__close" aria-label="Закрыть видео">×</button>
     <video controls playsinline preload="none"></video>
