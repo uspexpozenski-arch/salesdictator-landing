@@ -19,6 +19,7 @@
 | `og.jpg` | Обложка для превью ссылки в мессенджерах (1200×630) |
 | `apple-touch-icon.png` | Иконка для телефонов |
 | `robots.txt`, `sitemap.xml` | Для поисковиков; при правках страницы обновлять `lastmod` в карте |
+| `d7f73e0c9db32f238d6cc212bb278819.txt` | Ключ IndexNow (не секрет, должен лежать в корне сайта) |
 
 ## Структура страницы
 
@@ -49,7 +50,7 @@ python -m http.server 8765
 
 ### Обновить файлы на сервере
 
-На сервер кладём только то, что нужно сайту: `index.html`, `style.css`, `fluid.js`, `favicon.svg`, `avatar.mp4`, `avatar.jpg`, `og.jpg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`.
+На сервер кладём только то, что нужно сайту: `index.html`, `style.css`, `fluid.js`, `favicon.svg`, `avatar.mp4`, `avatar.jpg`, `og.jpg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`, файл-ключ IndexNow.
 `README.md` и `.gitignore` туда не копировать — папка открыта наружу.
 
 ```bash
@@ -60,3 +61,16 @@ ssh root@185.255.179.64 "chown www-data:www-data /var/www/salesdictator/* && chm
 Перезапуск не нужен: nginx отдаёт файлы как есть. Стили и скрипты кэшируются у посетителей на 30 дней. При правке `style.css` или `fluid.js` поднять метку `?v=` в ссылке на стили в `index.html`, иначе у вернувшихся посетителей останется старый кэш.
 
 Копии прежних версий лежат на сервере в `/root/backups/salesdictator/`.
+
+### Сообщить Яндексу об изменениях (IndexNow)
+
+После заметной правки страницы:
+
+```bash
+curl -G "https://yandex.com/indexnow" \
+  --data-urlencode "url=https://salesdictator.ru/" \
+  --data-urlencode "key=d7f73e0c9db32f238d6cc212bb278819"
+```
+
+Ответ `202` или `200` — принято. Файл-ключ должен оставаться на сервере.
+
