@@ -15,7 +15,10 @@
 | `index.html` | Вся страница |
 | `style.css` | Стили: тёмная тема, синие акценты #3b82f6 |
 | `fluid.js` | WebGL-эффект на фоне |
-| `*.mp4` | Видео-аватар (Telegram-стиль) |
+| `avatar.mp4`, `avatar.jpg` | Видео-аватар без звука и его первый кадр-обложка |
+| `og.jpg` | Обложка для превью ссылки в мессенджерах (1200×630) |
+| `apple-touch-icon.png` | Иконка для телефонов |
+| `robots.txt`, `sitemap.xml` | Для поисковиков; при правках страницы обновлять `lastmod` в карте |
 
 ## Структура страницы
 
@@ -46,7 +49,7 @@ python -m http.server 8765
 
 ### Обновить файлы на сервере
 
-На сервер кладём только то, что нужно сайту: `index.html`, `style.css`, `fluid.js`, `favicon.svg`, видео.
+На сервер кладём только то, что нужно сайту: `index.html`, `style.css`, `fluid.js`, `favicon.svg`, `avatar.mp4`, `avatar.jpg`, `og.jpg`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml`.
 `README.md` и `.gitignore` туда не копировать — папка открыта наружу.
 
 ```bash
@@ -54,6 +57,6 @@ scp index.html style.css root@185.255.179.64:/var/www/salesdictator/
 ssh root@185.255.179.64 "chown www-data:www-data /var/www/salesdictator/* && chmod 644 /var/www/salesdictator/*"
 ```
 
-Перезапуск не нужен: nginx отдаёт файлы как есть. При правке `style.css` поднять метку `?v=` в ссылке на стили в `index.html`, иначе у вернувшихся посетителей останется старый кэш.
+Перезапуск не нужен: nginx отдаёт файлы как есть. Стили и скрипты кэшируются у посетителей на 30 дней. При правке `style.css` или `fluid.js` поднять метку `?v=` в ссылке на стили в `index.html`, иначе у вернувшихся посетителей останется старый кэш.
 
 Копии прежних версий лежат на сервере в `/root/backups/salesdictator/`.

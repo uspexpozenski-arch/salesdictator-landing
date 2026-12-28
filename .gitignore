@@ -2,3 +2,4 @@
 .claude/
 *.png
 patch_compose.py
+!apple-touch-icon.png
