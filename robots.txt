@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /rezume-andrey-semenyuk.pdf
 
 Sitemap: https://salesdictator.ru/sitemap.xml

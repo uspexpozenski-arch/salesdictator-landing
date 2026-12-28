@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИИ-оценка звонков менеджеров: агент контроля качества на n8n и amoCRM</title>
+  <meta name="description" content="Как устроен ИИ-агент контроля качества: слушает все звонки отдела продаж, сверяет со скриптом, присылает разбор в Telegram и складывает данные в таблицу." />
+  <meta name="author" content="Андрей Семенюк" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://salesdictator.ru/blog/ii-ocenka-zvonkov/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://salesdictator.ru/blog/ii-ocenka-zvonkov/" />
+  <meta property="og:title" content="ИИ-оценка звонков менеджеров: агент контроля качества на n8n и amoCRM" />
+  <meta property="og:description" content="Как устроен ИИ-агент контроля качества: слушает все звонки отдела продаж, сверяет со скриптом, присылает разбор в Telegram и складывает данные в таблицу." />
+  <meta property="og:image" content="https://salesdictator.ru/img/covers/ii-ocenka-zvonkov.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="salesdictator.ru" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://salesdictator.ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Блог",
+        "item": "https://salesdictator.ru/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ИИ-оценка звонков",
+        "item": "https://salesdictator.ru/blog/ii-ocenka-zvonkov/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ИИ-оценка звонков менеджеров: агент контроля качества на n8n и amoCRM",
+    "description": "Как устроен ИИ-агент контроля качества: слушает все звонки отдела продаж, сверяет со скриптом, присылает разбор в Telegram и складывает данные в таблицу.",
+    "url": "https://salesdictator.ru/blog/ii-ocenka-zvonkov/",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": {
+      "@type": "Person",
+      "name": "Андрей Семенюк",
+      "url": "https://salesdictator.ru/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Андрей Семенюк",
+      "url": "https://salesdictator.ru/"
+    },
+    "image": "https://salesdictator.ru/img/covers/ii-ocenka-zvonkov.jpg",
+    "mainEntityOfPage": "https://salesdictator.ru/blog/ii-ocenka-zvonkov/"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=20261228g" />
+</head>
+<body class="subpage">
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo">Андрей <span class="accent">Семенюк</span></a>
+      <ul class="nav__links">
+        <li><a href="/#projects">Проекты</a></li>
+        <li><a href="/#services">Услуги</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><a href="/#contacts">Контакты</a></li>
+      </ul>
+      <a href="https://t.me/andrewsemenuk" target="_blank" class="btn btn--sm btn--primary btn--nav-tg">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        Написать
+      </a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="container">
+      <p class="crumbs"><a href="/">Главная</a> <span>/</span> <a href="/blog/">Блог</a> <span>/</span> <b>ИИ-оценка звонков</b></p>
+      <h1 class="page__title">ИИ-оценка звонков менеджеров: агент контроля качества на n8n и amoCRM</h1>
+      <p class="page__meta">Андрей Семенюк · 28 декабря 2026</p>
+      <p class="page__lead">Отдел контроля качества слушает малую часть звонков и стоит дорого. ИИ-агент разбирает каждый разговор и сразу присылает результат команде.</p>
+      <img class="page__cover" src="/img/covers/ii-ocenka-zvonkov.jpg" alt="ИИ-оценка звонков" width="1200" height="675" />
+      <div class="prose">
+        <h2>Зачем это нужно</h2>
+        <p>Руководитель отдела продаж физически не может прослушать все звонки. Обычно слушают выборку — несколько разговоров на менеджера в неделю. Остальное остаётся без внимания, и ошибки повторяются месяцами.</p>
+        <p>ИИ-агент снимает это ограничение: он разбирает все звонки, а не выборку, и делает это одинаково внимательно в понедельник утром и в пятницу вечером.</p>
+
+        <h2>Что делает агент</h2>
+        <ul>
+          <li>Анализирует звонки менеджеров в реальном времени.</li>
+          <li>Автоматически определяет категорию клиента по типу разговора.</li>
+          <li>Сверяется с базой ваших скриптов, когда оценивает разговор.</li>
+          <li>Выгружает результаты в Telegram-канал для всей команды отдела продаж.</li>
+          <li>Сохраняет данные в таблицу, готовую для аналитики: номер недели, менеджер и ключевые показатели звонка.</li>
+        </ul>
+
+        <h2>Как это устроено</h2>
+        <p>Звонки приходят из amoCRM через интеграцию. Логика собрана в n8n: это конструктор автоматизаций, в котором шаги соединяются в цепочку. Нейросеть получает разговор и ваши скрипты, оценивает разговор и возвращает аккуратно структурированный отчёт. Дальше отчёт уходит в два места: в Telegram — чтобы команда увидела разбор сразу, и в таблицу — чтобы потом смотреть динамику по неделям и менеджерам.</p>
+
+        <h2>Что это даёт</h2>
+        <p>По моей оценке, экономия такого инструмента начинается от 500 $ в месяц: это время людей, которые иначе слушали бы звонки вручную. Вторая выгода менее очевидна, но важнее: менеджер получает обратную связь по каждому разговору, а не раз в неделю на планёрке.</p>
+        <p>Вот как это выглядит у клиента моего сервиса GetCount, где анализ звонков работает как готовая функция:</p>
+        <blockquote>
+          <p>«Раньше мы держали отдел контроля качества — два человека вручную слушали звонки. Это стоило нам около 100 000 ₽ в месяц, и всё равно покрывали только часть разговоров. После внедрения GetCount расходы упали до 30 000 ₽, а анализом стали охватываться все 100% звонков отдела».</p>
+          <cite>Андрей, РОП · Академия нейросетей</cite>
+        </blockquote>
+
+        <h2>Видео и шаблон</h2>
+        <p>В выпуске на YouTube я показываю агента в работе и объясняю сборку для тех, кто сам настраивает автоматизации в n8n: как научить ИИ обращаться к базе скриптов, как подключить amoCRM и как собрать всю систему. Шаблон workflow лежит в первом комментарии к видео.</p>
+        <p><a class="btn btn--outline" href="https://youtu.be/VIJzJ13_x_Q" target="_blank">Смотреть выпуск на YouTube →</a></p>
+        <p>Пост об этом в Telegram-канале: <a href="https://t.me/salesdictator/51" target="_blank">t.me/salesdictator/51</a>.</p>
+
+        <h2>Что дальше</h2>
+        <p>Если хочется готовое решение без сборки — анализ звонков есть в <a href="https://getcount.ru" target="_blank">GetCount</a>. Если нужна оценка по вашим критериям и под вашу CRM — это задача для индивидуальной разработки, подробнее на странице <a href="/uslugi/telegram-boty/">«Telegram-боты и ИИ-ассистенты»</a>.</p>
+      </div>
+
+      <div class="cta-strip">
+        <p class="cta-strip__text">Хотите, чтобы ИИ разбирал звонки вашего отдела? Напишите — расскажу, как это внедрить.</p>
+        <div class="cta-strip__btns">
+          <a href="https://t.me/andrewsemenuk" target="_blank" class="btn btn--primary">Написать в Telegram</a>
+          <a href="/#contacts" class="btn btn--outline">Все контакты</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <nav class="footer__nav">
+        <a href="/">Главная</a>
+        <a href="/uslugi/otdel-prodazh/">Отдел продаж под ключ</a>
+        <a href="/uslugi/crm/">CRM и автоматизация продаж</a>
+        <a href="/uslugi/telegram-boty/">Telegram-боты и ИИ-ассистенты</a>
+        <a href="/uslugi/razrabotka/">Приложения, сервисы и игры</a>
+        <a href="/blog/">Блог</a>
+        <a href="/#contacts">Контакты</a>
+      </nav>
+      <p>© 2026 Андрей Семенюк. Все права защищены.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

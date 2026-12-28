@@ -3,3 +3,6 @@
 *.png
 patch_compose.py
 !apple-touch-icon.png
+
+# секреты и ключи — никогда не в репозиторий и не на сервер
+.env

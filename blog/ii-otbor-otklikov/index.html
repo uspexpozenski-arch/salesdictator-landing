@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Как ИИ отбирает отклики на вакансию менеджера по продажам</title>
+  <meta name="description" content="Автоматический отбор кандидатов: отклики из анкеты попадают в таблицу, ИИ оценивает каждого, размечает цветом по рейтингу и присылает результат в Telegram." />
+  <meta name="author" content="Андрей Семенюк" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://salesdictator.ru/blog/ii-otbor-otklikov/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://salesdictator.ru/blog/ii-otbor-otklikov/" />
+  <meta property="og:title" content="Как ИИ отбирает отклики на вакансию менеджера по продажам" />
+  <meta property="og:description" content="Автоматический отбор кандидатов: отклики из анкеты попадают в таблицу, ИИ оценивает каждого, размечает цветом по рейтингу и присылает результат в Telegram." />
+  <meta property="og:image" content="https://salesdictator.ru/img/covers/ii-otbor-otklikov.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="salesdictator.ru" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://salesdictator.ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Блог",
+        "item": "https://salesdictator.ru/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "ИИ-отбор откликов",
+        "item": "https://salesdictator.ru/blog/ii-otbor-otklikov/"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Как ИИ отбирает отклики на вакансию менеджера по продажам",
+    "description": "Автоматический отбор кандидатов: отклики из анкеты попадают в таблицу, ИИ оценивает каждого, размечает цветом по рейтингу и присылает результат в Telegram.",
+    "url": "https://salesdictator.ru/blog/ii-otbor-otklikov/",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": {
+      "@type": "Person",
+      "name": "Андрей Семенюк",
+      "url": "https://salesdictator.ru/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Андрей Семенюк",
+      "url": "https://salesdictator.ru/"
+    },
+    "image": "https://salesdictator.ru/img/covers/ii-otbor-otklikov.jpg",
+    "mainEntityOfPage": "https://salesdictator.ru/blog/ii-otbor-otklikov/"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=20261228g" />
+</head>
+<body class="subpage">
+
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="/" class="nav__logo">Андрей <span class="accent">Семенюк</span></a>
+      <ul class="nav__links">
+        <li><a href="/#projects">Проекты</a></li>
+        <li><a href="/#services">Услуги</a></li>
+        <li><a href="/blog/">Блог</a></li>
+        <li><a href="/#contacts">Контакты</a></li>
+      </ul>
+      <a href="https://t.me/andrewsemenuk" target="_blank" class="btn btn--sm btn--primary btn--nav-tg">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        Написать
+      </a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="container">
+      <p class="crumbs"><a href="/">Главная</a> <span>/</span> <a href="/blog/">Блог</a> <span>/</span> <b>ИИ-отбор откликов</b></p>
+      <h1 class="page__title">Как ИИ отбирает отклики на вакансию менеджера по продажам</h1>
+      <p class="page__meta">Андрей Семенюк · 28 декабря 2026</p>
+      <p class="page__lead">На вакансию менеджера приходят десятки откликов, и большая часть не подходит. ИИ-агент просматривает каждый, ставит оценку и показывает, с кем стоит говорить в первую очередь.</p>
+      <img class="page__cover" src="/img/covers/ii-otbor-otklikov.jpg" alt="ИИ-отбор откликов" width="1200" height="675" />
+      <div class="prose">
+        <h2>Зачем это нужно</h2>
+        <p>Найм в отдел продаж — это поток. Чтобы найти одного сильного менеджера, приходится просмотреть много анкет. Руководитель тратит на это часы, а сильные кандидаты тем временем уходят к тем, кто ответил быстрее.</p>
+
+        <h2>Как это работает</h2>
+        <ol>
+          <li>Кандидат заполняет анкету в Google Forms.</li>
+          <li>Отклик автоматически попадает в таблицу Google Sheets.</li>
+          <li>ИИ-агент забирает отклик из таблицы и оценивает его.</li>
+        </ol>
+        <p>Дальше всё происходит без участия человека:</p>
+        <ul>
+          <li>агент анализирует отклики в реальном времени;</li>
+          <li>фиксирует оценку кандидата в таблице;</li>
+          <li>размечает строки цветом по рейтингу — сразу видно, кто в приоритете;</li>
+          <li>выгружает результаты в Telegram: в канал, группу или бот.</li>
+        </ul>
+
+        <h2>Что это даёт</h2>
+        <p>Экономия измеряется в часах: руководитель открывает таблицу и видит уже отсортированный список вместо стопки непрочитанных анкет. Сильным кандидатам можно написать в тот же день.</p>
+        <p>Решение о найме при этом остаётся за человеком. Агент не отказывает кандидатам и никого не нанимает — он расставляет приоритеты.</p>
+
+        <h2>Что понадобится для запуска</h2>
+        <ul>
+          <li>Анкета в Google Forms с вопросами, по которым вы отбираете.</li>
+          <li>Критерии оценки: что для вас сильный кандидат, а что — стоп-сигнал.</li>
+          <li>n8n — конструктор автоматизаций, в котором собрана логика анализа.</li>
+        </ul>
+
+        <h2>Видео и шаблон</h2>
+        <p>В выпуске на YouTube я показываю весь путь отклика и объясняю, как собрать анализ кандидатов в n8n. Шаблон workflow лежит в первом комментарии к видео.</p>
+        <p><a class="btn btn--outline" href="https://www.youtube.com/watch?v=4sJoJ4kfFEo" target="_blank">Смотреть выпуск на YouTube →</a></p>
+        <p>Пост об этом в Telegram-канале: <a href="https://t.me/salesdictator/54" target="_blank">t.me/salesdictator/54</a>.</p>
+
+        <h2>Что дальше</h2>
+        <p>Найм — часть построения отдела продаж. Как я выстраиваю отдел целиком, читайте на странице <a href="/uslugi/otdel-prodazh/">«Отдел продаж под ключ»</a>.</p>
+      </div>
+
+      <div class="cta-strip">
+        <p class="cta-strip__text">Нанимаете менеджеров и тонете в откликах? Напишите — расскажу, как автоматизировать отбор.</p>
+        <div class="cta-strip__btns">
+          <a href="https://t.me/andrewsemenuk" target="_blank" class="btn btn--primary">Написать в Telegram</a>
+          <a href="/#contacts" class="btn btn--outline">Все контакты</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <nav class="footer__nav">
+        <a href="/">Главная</a>
+        <a href="/uslugi/otdel-prodazh/">Отдел продаж под ключ</a>
+        <a href="/uslugi/crm/">CRM и автоматизация продаж</a>
+        <a href="/uslugi/telegram-boty/">Telegram-боты и ИИ-ассистенты</a>
+        <a href="/uslugi/razrabotka/">Приложения, сервисы и игры</a>
+        <a href="/blog/">Блог</a>
+        <a href="/#contacts">Контакты</a>
+      </nav>
+      <p>© 2026 Андрей Семенюк. Все права защищены.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
